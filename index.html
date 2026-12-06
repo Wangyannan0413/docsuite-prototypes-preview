@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>DocSuite · 桌面应用原型导航</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;background:#0F1115;color:#E8EAF0;
+  font-family:"PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Inter",sans-serif;
+  display:flex;align-items:center;justify-content:center;padding:40px 24px;
+  background-image:radial-gradient(circle at 20% 0%,rgba(79,70,229,.10),transparent 45%),radial-gradient(circle at 85% 100%,rgba(201,162,39,.08),transparent 40%);
+}
+.wrap{width:min(1000px,100%)}
+.head{text-align:center;margin-bottom:44px}
+.v2-note{max-width:860px;margin:18px auto 0;padding:12px 16px;border:1px solid rgba(79,70,229,.25);border-radius:8px;
+  background:rgba(79,70,229,.05);font-size:12px;line-height:1.8;color:#4B5061;text-align:left}
+.v2-note b{color:#4F46E5}
+.logo{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo-mark{width:42px;height:42px;border:1px solid rgba(201,162,39,.5);border-radius:6px;display:grid;place-items:center;font-family:"Songti SC",Georgia,serif;font-size:20px;color:#F3E2A0}
+.logo-text{font-family:"Songti SC",Georgia,serif;font-size:22px;letter-spacing:3px;color:#F5F0E6}
+h1{font-size:24px;font-weight:600;letter-spacing:1px;margin-bottom:10px}
+.head p{font-size:13px;color:#9BA1B0;line-height:1.8}
+.head p b{color:#C9A227;font-weight:500}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{
+  display:block;text-decoration:none;border-radius:12px;padding:22px;
+  border:1px solid #E5E7EB;background:#FFFFFF;color:#111827;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  box-shadow:0 12px 32px rgba(0,0,0,.30);
+}
+.card.lux{border-radius:6px;border:1px solid rgba(201,162,39,.32);background:#1C1917;color:#F5F0E6;box-shadow:0 16px 46px rgba(0,0,0,.55)}
+.card:hover{transform:translateY(-5px)}
+.card.pro:hover{border-color:#4F46E5;box-shadow:0 18px 44px rgba(79,70,229,.20)}
+.card.lux:hover{border-color:#C9A227;box-shadow:0 20px 56px rgba(0,0,0,.7)}
+
+/* 迷你窗口预览 */
+.mini{height:168px;border-radius:8px;overflow:hidden;border:1px solid #E5E7EB;display:flex;flex-direction:column;margin-bottom:18px;background:#F7F8FA}
+.mini.lux{border-radius:4px;border:1px solid rgba(201,162,39,.25);background:#12100E}
+.m-title{height:26px;display:flex;align-items:center;padding:0 10px;background:#fff;border-bottom:1px solid #E5E7EB;position:relative}
+.mini.lux .m-title{background:#171410;border-bottom-color:rgba(201,162,39,.22)}
+.m-dots{display:flex;gap:5px}
+.m-dots i{width:7px;height:7px;border-radius:50%;display:block;background:#FF5F57}
+.m-dots i:nth-child(2){background:#FEBC2E}.m-dots i:nth-child(3){background:#28C840}
+.mini.lux .m-dots i{background:#7E3A3A}.mini.lux .m-dots i:nth-child(2){background:#8A7530}.mini.lux .m-dots i:nth-child(3){background:#3C5A44}
+.m-cap{position:absolute;left:50%;transform:translateX(-50%);font-size:8px;color:#6B7280;font-weight:600}
+.mini.lux .m-cap{color:#F3E2A0;font-family:"Songti SC",Georgia,serif;letter-spacing:1px}
+.m-body{flex:1;display:flex;min-height:0}
+.m-side{width:52px;background:#fff;border-right:1px solid #E5E7EB;padding:9px 7px}
+.mini.lux .m-side{background:#14110F;border-right-color:rgba(201,162,39,.18)}
+.m-brand{height:12px;width:30px;border-radius:3px;background:#4F46E5;margin-bottom:12px}
+.mini.lux .m-brand{background:linear-gradient(135deg,#C9A227,#F3E2A0);border-radius:1px}
+.m-nav{height:7px;border-radius:2px;background:#EEF0F4;margin-bottom:7px}
+.mini.lux .m-nav{background:rgba(201,162,39,.10)}
+.m-nav.on{background:#EEF2FF}
+.mini.lux .m-nav.on{background:linear-gradient(90deg,rgba(201,162,39,.35),transparent)}
+.m-main{flex:1;padding:10px}
+.m-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.m-k{height:34px;border:1px solid #E5E7EB;border-radius:5px;background:#fff}
+.mini.lux .m-k{border:1px solid rgba(201,162,39,.25);border-radius:3px;background:#1C1917;border-top:1px solid #C9A227}
+.m-panel{height:54px;border:1px solid #E5E7EB;border-radius:5px;background:#fff}
+.mini.lux .m-panel{border:1px solid rgba(201,162,39,.22);border-radius:3px;background:#1C1917;border-top:1px solid #C9A227}
+
+.tag{display:inline-block;font-size:10px;border-radius:4px;padding:3px 9px;background:#EEF2FF;color:#4F46E5;font-weight:600;margin-bottom:12px}
+.lux .tag{background:rgba(201,162,39,.12);color:#F3E2A0;border:1px solid rgba(201,162,39,.3);border-radius:2px;font-weight:400;letter-spacing:1px}
+.name{font-size:20px;font-weight:700;margin-bottom:3px}
+.lux .name{font-family:"Songti SC",Georgia,serif;font-size:22px;font-weight:400;letter-spacing:2px;color:#F3E2A0}
+.en{font-size:10px;color:#9CA3AF;letter-spacing:1.6px;text-transform:uppercase}
+.lux .en{color:#A8A197}
+.desc{font-size:12px;line-height:1.8;color:#6B7280;margin:14px 0}
+.lux .desc{color:#A8A197}
+.feats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.feats span{font-size:10px;border:1px solid #E5E7EB;color:#6B7280;border-radius:10px;padding:2px 9px}
+.lux .feats span{border-color:rgba(201,162,39,.28);color:#D6C7A1;border-radius:2px}
+.go{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #E5E7EB;padding-top:14px;font-size:12px;font-weight:600;color:#4F46E5}
+.lux .go{border-top-color:rgba(201,162,39,.22);color:#F3E2A0;font-weight:400;letter-spacing:1px}
+.go .arrow{font-size:16px;transition:transform .22s ease}
+.card:hover .go .arrow{transform:translateX(4px)}
+
+.foot{text-align:center;margin-top:34px;font-size:11px;color:#6E7484;line-height:1.9}
+.foot b{color:#9BA1B0;font-weight:500}
+@media(max-width:760px){.cards{grid-template-columns:1fr}h1{font-size:20px}}
+.final{margin-top:30px;border:1px solid #2A3344;border-left:3px solid #C9A227;border-radius:8px;background:#141922;padding:16px 18px;font-size:12px;color:#AEB7C8;line-height:1.9}
+.final h2{font-size:13px;color:#F0C96A;margin-bottom:8px;font-weight:600}
+.final b{color:#D8DEEA;font-weight:600}
+.final .ok{color:#7EE2A8;font-weight:600}
+.final ul{margin:6px 0 8px 18px}
+.final li{margin-bottom:3px}
+.final .edge{margin-top:8px;padding-top:8px;border-top:1px dashed #2A3344;color:#9BA1B0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo"><div class="logo-mark">D</div><div class="logo-text">DocSuite</div></div>
+    <h1>外贸业务管理系统 · 桌面应用原型</h1>
+    <p>两套原型呈现<b>完全相同的 10 个一级模块与全部业务数据</b>，覆盖功能清单 32 个页面功能、20 项核心能力，并补齐「已知限制 · 无 AI 能力」，仅在视觉语言与交互节奏上区分。</p>
+    <div class="v2-note">
+      <b>业务对齐版 v2</b> · 以真实外贸业务（贸促会 / 海关 / 税务 / 外汇 / UCP600）为标尺，修正原功能清单中站不住的设计，v1 已验收的 10 模块与全部交互完整保留。
+      第一阶段已实施：<b>真实履约链 12 阶段</b>（订单管理 → 真实履约链，覆盖定金 / 信用证、打样、采购生产、验货商检、订舱装柜、提单、保险、产地证、交单收汇、退税；原 8 环链标为「核心单据简化视图」并保留）、
+      <b>结算与交单</b>（订单管理 → 结算与交单，T/T｜L/C｜D/P｜D/A｜O/A 结算方式、定金尾款结构、L/C 审证 7 项、不符点与 UCP600 5 银行工作日、水单带出结算方式）。
+      第二阶段已实施：<b>结构化付款条款与分期应收计划</b>（定金 / 尾款期次由定金比例自动生成，水单按归属期次取未收额）、
+      <b>账龄按应收起算日自动分桶</b>（30 / 60 / 90 天只读）、<b>按结算方式过滤单据包</b>（T/T 不生成受益人证明 / 交单面函 / 汇票，L/C 才生成）、
+      <b>8 态收款生命周期</b>（保留旧 3 态读路径）、<b>退税三单匹配与四流一致</b>、<b>成本价（零毛利）/ 目标毛利报价口径</b>与净报价 / 汇兑损益 / MOQ 校验、
+      <b>5 组跨单据一致性校验</b>（发票↔报关金额、水单↔应收、品名 HS 逐字一致、提单日期焦点、四流主体，可点击定位）、
+      <b>AI 报价草稿（待客户确认）</b>转正式单据；术语统一为「成本价（零毛利）」「目标毛利报价」，引导条把定金到账 / L/C 审证列为生产前置。
+      本版已通过独立验收：静态 <b>66</b> 条、运行时 <b>34</b> 条、端到端 <b>20</b> 条，共 <b>120 条断言全部通过、零失败</b>，五条业务硬门槛全部满足；详见 `prototypes/business-alignment-v2-test-report.md`。
+    </div>
+  </div>
+
+  <div class="cards">
+    <a class="card pro" href="professional.html">
+      <div class="mini">
+        <div class="m-title"><div class="m-dots"><i></i><i></i><i></i></div><div class="m-cap">DocSuite</div></div>
+        <div class="m-body">
+          <div class="m-side"><div class="m-brand"></div><div class="m-nav on"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div></div>
+          <div class="m-main"><div class="m-kpis"><div class="m-k"></div><div class="m-k"></div><div class="m-k"></div><div class="m-k"></div></div><div class="m-panel"></div></div>
+        </div>
+      </div>
+      <div class="tag">专业商务版</div>
+      <div class="name">专业商务版</div>
+      <div class="en">专业商务版</div>
+      <div class="desc">克制、可信。靛蓝强调色、纯白卡片与细描边，强层级排版与语义化状态色，动效约 180 毫秒，干脆利落。</div>
+      <div class="feats"><span>浅色工作台</span><span>8 像素圆角</span><span>线性单色图标</span><span>中英双语单据名</span></div>
+      <div class="go"><span>打开专业商务版原型</span><span class="arrow">→</span></div>
+    </a>
+
+    <a class="card lux" href="luxury.html">
+      <div class="mini lux">
+        <div class="m-title"><div class="m-dots"><i></i><i></i><i></i></div><div class="m-cap">DocSuite</div></div>
+        <div class="m-body">
+          <div class="m-side"><div class="m-brand"></div><div class="m-nav on"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div><div class="m-nav"></div></div>
+          <div class="m-main"><div class="m-kpis"><div class="m-k"></div><div class="m-k"></div><div class="m-k"></div><div class="m-k"></div></div><div class="m-panel"></div></div>
+        </div>
+      </div>
+      <div class="tag">奢华版</div>
+      <div class="name">奢华版</div>
+      <div class="en">奢华版</div>
+      <div class="desc">安静的自信。近黑暖调底色、金属金渐变细线与衬线标题，大留白与柔和阴影，动效约 520 毫秒，缓慢淡入。</div>
+      <div class="feats"><span>深色金属质感</span><span>4 像素小圆角</span><span>金色细线图标</span><span>衬线标题</span></div>
+      <div class="go"><span>打开奢华版原型</span><span class="arrow">→</span></div>
+    </a>
+  </div>
+
+  <div class="foot">
+    按 <b>1440×900</b> 设计，兼容 1280×800 · 单文件自包含，双击即可打开 · <b>10 个一级模块</b>：工作台 / 客户开发 / 报价定价 / 订单管理 / 收款与利润 / 质量与供应商 / 数据报表 / 基础资料 / <b>AI 助手</b> / 系统设置<br>
+    <b>32 个页面功能全部可达，且全部带信息录入</b>：23 类业务表单（线索 / 跟进 / 经营指标 / 客户统计 / 阶段数量 / 报价与成本方案 / 水单 / 收款 / 利润参数 / 退税 / 样品 / 采购 / 订舱 / 检验 / 验厂 / 供应商 / 质量指标 / 缺陷 / 销售数据）均支持新增 / 编辑 / 删除 + 本机持久化；30 类单据（链内 8 + 链外 22 填制稿）均可填写 / 预览 / 打印 / 导出。<br>
+    <b>全链路数据联动</b>：基础资料选卖方 / 买方 / 产品即自动带出地址、银行、联系人、目的港、HS、单价、毛净重、体积、MOQ、图片；单据填写顶部有「三步带出」引导，卖方预览抬头跟随所选档案。<br>
+    <b>单据 → 水单应收联动</b>：银行水单登记可直接引用单据，自动带出买方、币种、合同金额、已收与「还差金额」；保存后回写单据收款状态、单据历史未收列、收款分析与账龄。<br>
+    计算口径按清单并已修正术语：退税 = 含税价 ÷ (1+增值税率) × 退税率；成本 = 含税成本 − 退税 + 费用 + 固定费分摊 → <b>成本价（零毛利）/ 目标毛利报价</b>（按目标毛利率反推，报 CIF 先折 FOB 再算退税）；阶梯价随数量递减。<br>
+    <b>AI 能力（补齐功能清单「已知限制」第 1 条）</b>：AI 智能制单（粘贴询盘 → 解析 14 个单据要素 → 一键生成真实单据）、AI 识图（上传图片 → 识别字段 → 写入产品库含图片 / 买方档案 / 单据商品行 / 水单）、AI 多语翻译（36 条外贸术语 + 句式模板，7 语言互译 → 写回条款库 / 单据备注 / 产品英文名 / 导出 TXT）。AI 任务记录与统计本机持久化，工作台 · 单据填写 · 产品库 · 条款库均有内嵌入口与三步引导。<br>
+    原型内 AI 为确定性本地规则 + 术语库驱动的模拟引擎，零外部请求；正式版可替换为大模型 / OCR / 机器翻译服务。<br>
+    数据本机持久化（含产品图片与 AI 记录）· JSON 备份 / 恢复 / 买方 CSV 导出 / 恢复出厂 · <b>真实履约链 12 阶段</b>可引用上一环节单据 · 多语言单据 · 三级合规检查与跨单据一致性一键定位。
+  </div>
+
+  <div class="final">
+    <h2>v2 独立验收 · 业务对齐完成</h2>
+    <ul>
+      <li><b>五条业务硬门槛全部通过</b>：电汇不生成受益人证明、定金三成写入分期应收、账龄由日期自动分桶、退税三单匹配状态与不匹配提示、定金到账与信用证审证为生产前置。</li>
+      <li><b>首轮四条静态失败逐条取证</b>：均为验收脚本口径问题（注释误判、代码片段误报、表达式恒真），以 v1 冻结版本作基线差分证明零新增英文残留，负控仍可抓到注入英文；产品仅修正一处界面文案。</li>
+      <li><b>退税断言由预留改为实测</b>：三单齐全判为已匹配、缺项判为不匹配，两条路径用测试样本验证后完整恢复数据，验收不再留空。</li>
+      <li><b>v1 成果完整保留</b>：数据交互契约页、三层语言边界、买方双语主键、数据报表六分区、侧边栏五项效果与端到端业务闭环。</li>
+    </ul>
+    <b>本轮结果</b>：静态 <span class="ok">66/66</span>、运行时 <span class="ok">34/34</span>、端到端 <span class="ok">20/20</span>，共 <span class="ok">120 条断言通过、零失败</span>；静态负控 <span class="ok">7/7</span>、界面负控 <span class="ok">2/2</span>、端到端负控 <span class="ok">1/1</span>。双版共享逻辑逐字一致，脚本语法通过，零外部资源。<br>
+    <div class="edge"><b>交付边界</b>：这里是高保真可交互网页原型，不是已开发完成的可安装软件。苹果系统与视窗系统的标题栏只是窗口外观示意；真正双系统安装需要跨平台桌面框架工程、本地数据库、权限登录与安装包签名分发。原型内人工智能能力为本地规则与术语库模拟引擎，正式版可替换为大模型、光学字符识别与机器翻译服务。</div>
+  </div>
+</div>
+</body>
+</html>
