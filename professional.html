@@ -827,6 +827,11 @@ button{cursor:pointer}
 .report-section{margin-bottom:18px}
 .report-section .section-cap{font-size:12px;font-weight:700;color:var(--text);margin:0 0 10px;padding-left:9px;border-left:3px solid var(--primary)}
 .report-highlight{outline:2px solid var(--primary)!important;outline-offset:2px}
+.report-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.report-tab{padding:8px 16px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:6px;cursor:pointer;font-size:12px;transition:all .18s}
+.report-tab:hover{border-color:var(--primary);color:var(--text)}
+.report-tab.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:700}
+.report-section.is-hidden{display:none}
 .report-cta .panel-body{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .report-cta .rb-grid{display:flex;gap:20px;flex:1 1 320px;flex-wrap:wrap}
 .report-cta .rb-cell{display:flex;flex-direction:column;gap:2px}
@@ -3741,7 +3746,15 @@ function renderReports(){
       '<div class="page-actions"><button class="btn" data-act="exportreport">'+icon('download')+'导出报表</button>'+
       '</div></div>'+
     '<div class="contract-note" style="margin-bottom:12px">经营全貌一页掌握：成交、回款、应收账龄、客户分析、利润退税与质量订单。</div>'+
-    '<div class="report-section" data-report-anchor="overview"><div class="section-cap">一、经营概览</div>'+
+    '<div class="report-tabs" role="tablist">'+
+      '<button class="report-tab active" data-report-tab="overview" aria-selected="true">一、经营概览</button>'+
+      '<button class="report-tab" data-report-tab="receivable" aria-selected="false">二、收款与账龄</button>'+
+      '<button class="report-tab" data-report-tab="customers" aria-selected="false">三、客户分析</button>'+
+      '<button class="report-tab" data-report-tab="profit-refund" aria-selected="false">四、利润与退税</button>'+
+      '<button class="report-tab" data-report-tab="orders-quality" aria-selected="false">五、订单与质量</button>'+
+      '<button class="report-tab" data-report-tab="sales" aria-selected="false">六、销售多维</button>'+
+    '</div>'+
+    '<div class="report-section is-active" data-report-anchor="overview"><div class="section-cap">一、经营概览</div>'+
       '<div class="kpi-grid">'+kpiCards+'</div>'+
       '<div class="grid-32">'+
         '<div class="panel"><div class="panel-head"><div class="panel-title">成交与回款趋势</div><div class="panel-sub">单位：万元</div></div>'+
@@ -3750,7 +3763,7 @@ function renderReports(){
         '<div class="panel"><div class="panel-head"><div class="panel-title">收款概览</div></div>'+
           '<div class="panel-body"><div class="collect-grid">'+collect+'</div></div></div>'+
       '</div></div>'+
-    '<div class="report-section" data-report-anchor="receivable"><div class="section-cap">二、收款与账龄</div>'+
+    '<div class="report-section is-hidden" data-report-anchor="receivable"><div class="section-cap">二、收款与账龄</div>'+
       '<div class="kpi-grid">'+cards+'</div>'+
       '<div class="grid-2">'+
         '<div class="panel"><div class="panel-head"><div class="panel-title">账龄分析</div><div class="panel-sub">按应收日起算的账龄分桶（30/60/90 天自动计算，无需手工填写）</div></div>'+
@@ -3765,7 +3778,7 @@ function renderReports(){
         '<div class="panel"><div class="panel-head"><div class="panel-title">客户欠款排行</div><div class="panel-sub">按未收金额从高到低排列</div></div>'+
           '<div class="panel-body"><div class="rank-list">'+rank+'</div></div></div>'+
       '</div></div>'+
-    '<div class="report-section" data-report-anchor="customers"><div class="section-cap">三、客户分析</div>'+
+    '<div class="report-section is-hidden" data-report-anchor="customers"><div class="section-cap">三、客户分析</div>'+
       '<div class="stats-inline">'+stats+'</div>'+
       '<div class="grid-2">'+
         '<div class="panel"><div class="panel-head"><div class="panel-title">新老客户占比</div></div><div class="panel-body" style="display:flex;align-items:center;gap:24px">'+svgDonut(DATA.newOld)+'<div class="legend" style="flex-direction:column;margin:0"><span><i class="lg1"></i>新客户 38%</span><span><i class="lg2"></i>老客户 62%</span></div></div></div>'+
@@ -3786,7 +3799,7 @@ function renderReports(){
           '<div class="collect-cell"><div class="cl">平均订单</div><div class="cv">'+DATA.repeat.orders+'</div></div>'+
         '</div><div class="panel-sub" style="margin-top:14px">基于历史单据与成交记录统计，老客户贡献主要复购。</div></div></div>'+
       '</div></div>'+
-    '<div class="report-section" data-report-anchor="profit-refund"><div class="section-cap">四、利润与退税</div>'+
+    '<div class="report-section is-hidden" data-report-anchor="profit-refund"><div class="section-cap">四、利润与退税</div>'+
       '<div class="grid-32">'+
         '<div class="panel"><div class="panel-head"><div class="panel-title">利润构成</div><div class="panel-sub">收汇 + 退税 − 采购 − 费用 = 净利</div></div>'+
           '<div class="panel-body"><div class="profit-formula">'+profitItems+'<div class="profit-op">=</div><div class="profit-item total"><div class="pl">净利</div><div class="pv">'+fmtY(net)+'</div></div></div>'+
@@ -3796,7 +3809,7 @@ function renderReports(){
           '<div class="panel-body"><div class="dash-metrics">'+refundMetrics+'</div></div>'+
           '<div class="panel-body"><div class="dash-rec-list">'+refundRows+'</div></div></div>'+
       '</div></div>'+
-    '<div class="report-section" data-report-anchor="orders-quality"><div class="section-cap">五、订单与质量</div>'+
+    '<div class="report-section is-hidden" data-report-anchor="orders-quality"><div class="section-cap">五、订单与质量</div>'+
       '<div class="panel"><div class="panel-head"><div class="panel-title">订单 12 阶段进度</div><div class="panel-sub">点击任一阶段查看明细 →</div></div>'+
         '<div class="panel-body"><div class="stage-track">'+stages+'</div></div></div>'+
       '<div class="grid-2">'+
@@ -3807,7 +3820,7 @@ function renderReports(){
         '<div class="panel-body"><div class="rank-list">'+supRank+'</div></div></div>'+
     '</div>'+
     /* 销售多维：可见驾驶舱卡片 .dash-sale-card 由 switchDim() 按 d.rows 渲染；#salesHead/#salesBody 隐藏保留供写入 */
-    '<div class="report-section" data-report-anchor="sales"><div class="section-cap">六、销售多维</div>'+
+    '<div class="report-section is-hidden" data-report-anchor="sales"><div class="section-cap">六、销售多维</div>'+
       '<div class="panel"><div class="panel-head"><div class="panel-title">销售数据</div><div class="filters">'+dimBtns+'</div></div>'+
         '<div class="panel-body"><button class="btn btn-primary" data-entry-add="salesCustomer">'+icon('plus')+'录入销售数据</button></div>'+
         '<div class="panel-body"><div id="salesDash" class="dash-sales"></div></div>'+
@@ -4057,12 +4070,25 @@ function reportCtaHtml(label, anchor){
     '</div></div>';
 }
 /* switchView() 不重渲染，故用 DOM 定位 + scrollIntoView + 临时高亮类（§6.4） */
+function switchReportTab(anchor){
+  const key=String(anchor||'overview');
+  document.querySelectorAll('[data-report-tab]').forEach(function(b){
+    const on=b.dataset.reportTab===key;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+  });
+  document.querySelectorAll('#view-reports .report-section').forEach(function(s){
+    s.classList.toggle('is-hidden',s.dataset.reportAnchor!==key);
+    s.classList.toggle('is-active',s.dataset.reportAnchor===key);
+  });
+}
 function gotoReport(anchor){
   switchView('reports');
   const key=String(anchor||'overview');
   const box=document.querySelector('#view-reports [data-report-anchor="'+key+'"]')||
     document.querySelector('#view-reports [data-report-anchor="overview"]');
   if(!box)return;
+  switchReportTab(key);
   if(typeof box.scrollIntoView==='function')box.scrollIntoView({behavior:'smooth',block:'start'});
   box.classList.add('report-highlight');
   setTimeout(function(){box.classList.remove('report-highlight');},1500);
@@ -5068,10 +5094,15 @@ function rebuildView(viewId){
   if(!old||!fn)return;
   const sub=old.querySelector('.subpage.active'),tab=old.querySelector('.tab-panel.active');
   const subId=sub?sub.id:'',tabId=tab?tab.id:'';
+  const wasActive=old.classList.contains('active');
+  const rt=old.querySelector('[data-report-tab].active');
+  const rtKey=rt?rt.dataset.reportTab:'';
   const tmp=document.createElement('div');tmp.innerHTML=fn();
   const fresh=tmp.firstElementChild;old.replaceWith(fresh);
+  if(wasActive)fresh.classList.add('active');
   if(subId){const n=document.getElementById(subId);if(n)n.classList.add('active');}
   if(tabId){const n=document.getElementById(tabId);if(n)n.classList.add('active');}
+  if(viewId==='reports'&&rtKey&&typeof switchReportTab==='function')switchReportTab(rtKey);
   fillStaticIcons();
   const gs=document.getElementById('globalSearch');if(gs)applySearch(gs.value.trim());
   if(viewId==='customers')renderBuyerDetail();
@@ -5939,6 +5970,7 @@ function bindEvents(){
     if((el=t.closest('[data-doc-batch-product]'))){batchAddProducts();return;}
     /* ===== 汇总速览跳转（早于 [data-subtab] 与 [data-view] 兜底） ===== */
     if((el=t.closest('[data-goto-report]'))){gotoReport(el.dataset.gotoReport);return;}
+    if((el=t.closest('[data-report-tab]'))){switchReportTab(el.dataset.reportTab);return;}
     /* ===== 增量 T05：侧边栏增强（早于 [data-subtab] 与 [data-view] 兜底，逐分支 return，C6） ===== */
     if((el=t.closest('[data-nav-collapse]'))){NavController.toggleCollapse();return;}
     if((el=t.closest('[data-nav-toggle]'))){NavController.openGroup(el.dataset.navToggle);return;}
